@@ -27,6 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-app
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.6rem;margin:0 0 4px}
 .lead{color:var(--muted);margin:0 0 20px;max-width:780px}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);text-align:center}
 .layout{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}
 @media (max-width:860px){.layout{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -201,9 +202,12 @@ canvas{width:100%;display:block}
       </div>
     </div>
   </div>
+  <footer class="foot"><span data-i18n="version"></span> <span id="appver"></span> · © 2026 Nicolas Meynet</footer>
 </div>
 
 <script>
+// Bump on every push: the date (2026.12.22), then .2, .3… for more pushes the same day.
+const APP_VERSION = '2026.12.22';
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const I18N = {
@@ -238,7 +242,8 @@ const I18N = {
     tag: 'VRAI CODE', notTop: 'pas encore dans le haut du classement', realHabit: 'Habitude réelle (coulisses) :',
     wheel: 'Roue', shownPct: 'Chiffres affichés (% des jours)', probPct: 'Probabilité d’être le bon chiffre (%)',
     mostLikely: 'Le plus probable :', noObs: 'Pas encore de relevé.',
-    perSec: (d, many) => `${d} jour${many ? 's' : ''} par seconde`, pctSep: ' '
+    perSec: (d, many) => `${d} jour${many ? 's' : ''} par seconde`, pctSep: ' ',
+    version: 'Version'
   },
   en: {
     docTitle: 'Lock code simulator',
@@ -271,7 +276,8 @@ const I18N = {
     tag: 'TRUE CODE', notTop: 'not yet near the top', realHabit: 'Real habit (backstage):',
     wheel: 'Wheel', shownPct: 'Digits shown (% of days)', probPct: 'Probability of being the right digit (%)',
     mostLikely: 'Most likely:', noObs: 'No observation yet.',
-    perSec: (d, many) => `${d} day${many ? 's' : ''} per second`, pctSep: ''
+    perSec: (d, many) => `${d} day${many ? 's' : ''} per second`, pctSep: '',
+    version: 'Version'
   }
 };
 let LANG = (() => {
@@ -599,6 +605,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
   try { localStorage.setItem('cadenas-lang', LANG); } catch (e) {}
   applyLang(); syncLabels(); syncSpeed(); render();
 });
+$('appver').textContent = APP_VERSION;
 applyLang();
 syncSpeed();
 newGame();

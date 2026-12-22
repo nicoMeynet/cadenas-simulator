@@ -19,7 +19,8 @@ French or English, reviews the result in the browser, then says "Yes, push it".
 
 - **Commit and push only when the owner says so** (usually "Yes, push it"). Show what changed and
   how it was tested first.
-- **No version number yet.** Commits are the history. Do not add one unless asked (see Ideas).
+- **Bump `APP_VERSION`** in `index.html` on every push: the date (`2026.12.22`), then `.2`, `.3`…
+  for more pushes the same day. It is shown in the footer ("Version …" · © 2026 Nicolas Meynet).
 - **Every new text in two languages**, French and English, in the `I18N` object of `index.html`
   (static elements use `data-i18n="key"`). Then run `python tools/i18n_check.py`: it must print `ok`.
 - **Update `README.md`** (French, with a short English section) when a feature changes.
@@ -32,7 +33,7 @@ French or English, reviews the result in the browser, then says "Yes, push it".
 
 ## Files
 
-- `index.html` — the whole app (HTML + CSS + JS). Main parts of the script: `I18N` texts,
+- `index.html` — the whole app (HTML + CSS + JS). Main parts of the script: `APP_VERSION`, `I18N` texts,
   `realOffset` (hidden owner behaviour), `BEHAV` (all habits tested), `infer` (inference),
   `render*` functions (lock, ranked codes, per-wheel charts, confidence curve), controls.
 - `README.md` — user documentation (French + short English section).
@@ -97,7 +98,6 @@ French or English, reviews the result in the browser, then says "Yes, push it".
 
 ## Ideas not done yet
 
-- A visible version number in the footer, bumped on every push (like CFF Route Watch).
 - Let the observer type real readings (from a real lock) instead of simulated ones.
 - A short "how it works" explainer in both languages, if the owner wants one back.
 - Share button (native share / copy link).

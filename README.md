@@ -23,8 +23,10 @@ Les rares jours où le propriétaire retombe sur le bon chiffre (tour complet, o
 
 Tout tient dans un seul fichier, `index.html`, sans dépendance : il suffit de l'ouvrir dans un navigateur. La page existe en français et en anglais (bouton FR / EN en haut, ou `?lang=en` dans l'adresse).
 
+Le numéro de version est affiché en bas de la page. Il suit la date de publication (par exemple `2026.12.22`, puis `2026.12.22.2` pour une deuxième mise à jour le même jour).
+
 ## In English
 
-A combination lock's owner never changes the code, but scrambles the wheels the same way every time they close it. This page shows that the code can be worked out from the digits seen on the closed lock, day after day, without knowing anything about the owner's habit. Switch to English with the FR / EN button, or open https://nicomeynet.github.io/cadenas-simulator/?lang=en
+A combination lock's owner never changes the code, but scrambles the wheels the same way every time they close it. This page shows that the code can be worked out from the digits seen on the closed lock, day after day, without knowing anything about the owner's habit. Switch to English with the FR / EN button, or open https://nicomeynet.github.io/cadenas-simulator/?lang=en. The version number at the bottom of the page is the publication date (e.g. `2026.12.22`, then `.2` for a second update the same day).
 
 © 2026 Nicolas Meynet
